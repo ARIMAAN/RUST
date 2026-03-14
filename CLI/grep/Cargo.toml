@@ -1,0 +1,20 @@
+[package]
+name = "grep"
+version = "1.0.0"
+edition = "2021"
+description = "A feature-rich grep clone written in Rust"
+authors = ["rgrep"]
+
+[[bin]]
+name = "rgrep"
+path = "src/main.rs"
+
+[dependencies]
+clap    = { version = "4",   features = ["derive"] }
+regex   = "1"
+colored = "2"
+walkdir = "2"
+glob    = "0.3"
+
+[dev-dependencies]
+tempfile = "3"

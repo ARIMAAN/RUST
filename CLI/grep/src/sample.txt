@@ -1,0 +1,102 @@
+# rgrep sample file — used for manual testing
+# ────────────────────────────────────────────
+
+## Section 1: Programming Languages
+Rust is a systems programming language focused on safety and performance.
+Python is great for scripting and data science.
+JavaScript runs in the browser and on the server via Node.js.
+Go was designed at Google for simplicity and fast compilation.
+C++ is powerful but notoriously difficult to master.
+Java is widely used in enterprise applications.
+Ruby on Rails made web development fun for many developers.
+Haskell is a purely functional programming language.
+Rust ownership model eliminates entire classes of bugs at compile time.
+TypeScript adds static typing on top of JavaScript.
+
+## Section 2: Error messages (for testing -v invert)
+ERROR: connection refused on port 8080
+WARNING: deprecated API used in module auth
+INFO: server started successfully on port 3000
+ERROR: null pointer dereference at address 0x00000000
+DEBUG: entering function process_request
+WARNING: disk usage above 90%
+ERROR: failed to open file config.toml
+INFO: cache cleared, 1024 entries removed
+DEBUG: query executed in 3.14ms
+ERROR: authentication failed for user admin
+
+## Section 3: Numbers and patterns
+The answer to life is 42.
+Pi is approximately 3.14159.
+There are 365 days in a year (366 in a leap year).
+IPv4 address example: 192.168.1.100
+The speed of light is 299792458 m/s.
+Version 1.0.0 was released on 2024-01-15.
+Version 2.0.0 introduced breaking changes.
+SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+## Section 4: Words for word-boundary testing (-w)
+cat
+catfish
+concatenate
+the cat sat on the mat
+a bobcat roamed the forest
+category theory is fascinating
+scatter the seeds
+
+## Section 5: Whole-line matching testing (-x)
+exact
+exactly
+not exact
+exact match
+EXACT
+this is an exact line
+
+## Section 6: Code snippets
+fn main() {
+    println!("Hello, world!");
+    let x = 42;
+    let name = "rgrep";
+    eprintln!("Error: something went wrong");
+}
+
+pub fn search(pattern: &str, text: &str) -> Vec<usize> {
+    text.lines()
+        .enumerate()
+        .filter(|(_, line)| line.contains(pattern))
+        .map(|(i, _)| i)
+        .collect()
+}
+
+## Section 7: Mixed-case for -i testing
+Hello World
+hello world
+HELLO WORLD
+HeLLo WoRLd
+hElLo wOrLd
+
+## Section 8: Repeated pattern for -m / -c testing
+match here
+no match on this line
+another match here
+still no match
+match again
+one more line without it
+final match on this line
+
+## Section 9: Unicode and special chars
+Héllo wörld — accented characters
+日本語テスト — Japanese text
+Привет мир — Russian text
+Ünïcödé ïs ëvérywhere
+Emoji test: 🦀 Rust crab 🎉 party 🔥 fire
+Cost is $3.99 + tax (use -F for literal dots)
+Regex special: (foo|bar) [baz]+ {3,5} ^start end$
+
+## Section 10: File paths (for testing fixed-string -F)
+/usr/local/bin/rgrep
+C:\Users\user\Documents\file.txt
+./src/main.rs
+../config/settings.toml
+~/Downloads/archive.tar.gz
+http://example.com/path?query=value&other=123
