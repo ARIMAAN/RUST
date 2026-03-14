@@ -11,11 +11,21 @@ use grep::config::Config;
 use grep::run;
 
 fn main() {
+    // Parse CLI args first so we can inspect flags (e.g. --quiet) before moving
+    // the config into `run`.
     let config = Config::parse();
+    let quiet = config.quiet;
 
     std::process::exit(match run(config) {
-        Ok(true) => 0,  // match found
-        Ok(false) => 1, // no match
+        Ok(true) => 0, // match found
+        Ok(false) => {
+            // Print a user-visible message when no matches were found,
+            // unless the user requested quiet mode.
+            if !quiet {
+                println!("rgrep: no matches found");
+            }
+            0 // no match
+        }
         Err(e) => {
             eprintln!("rgrep: {}", e);
             2 // error
